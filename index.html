@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CM512 智慧商業分析實務｜互動式學習手冊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <button id="menu-toggle" class="icon-btn" aria-label="開啟課程導覽">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="mobile-title">CM512 商業分析學習手冊</div>
+    <span id="mobile-progress-pill" class="pill-badge">0/10</span>
+  </header>
+
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="課程導覽">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-badge">CM512</div>
+          <div>
+            <div class="brand-title">智慧商業分析實務</div>
+            <div class="brand-sub">給企管所的互動學習手冊</div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>學習進度</span>
+            <strong id="progress-text">0 / 10 章完成</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-section-label">全盤鳥瞰與工具</div>
+        <a href="#map" class="nav-item" data-route="map">
+          <span class="nav-icon">🗺️</span>
+          <span>課程學習地圖</span>
+        </a>
+        <a href="#ai-bridge" class="nav-item" data-route="ai-bridge">
+          <span class="nav-icon">🤖</span>
+          <span>統計 × AI / ML 對照</span>
+        </a>
+        <a href="#glossary" class="nav-item" data-route="glossary">
+          <span class="nav-icon">📖</span>
+          <span>名詞白話詞典</span>
+        </a>
+
+        <div id="chapter-nav-groups"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="open-utility-btn" class="btn btn-secondary btn-full">
+          <span>📥 筆記匯出 / 擴充章節</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Reading & Interactive Area -->
+    <main id="main-content" class="main-content">
+      <div id="view-root" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Reusability & Notes Utility Modal -->
+  <div id="utility-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">學習筆記匯出與課程擴充工具</h2>
+        <button id="close-modal-btn" class="icon-btn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>1. 匯出我的學習筆記（Markdown）</h3>
+          <p class="muted-text">將你在各章節寫下的重點筆記與完成進度，一次匯出成 <code>.md</code> 檔案保存或貼入 Notion / Obsidian。</p>
+          <div class="btn-row">
+            <button id="export-md-btn" class="btn btn-primary">下載我的筆記 (.md)</button>
+            <button id="reset-progress-btn" class="btn btn-ghost">重設學習進度</button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="modal-section">
+          <h3>2. 重複利用此架構：新增自訂章節（JSON）</h3>
+          <p class="muted-text">未來遇到第 11 章、其他商管統計單元或機器學習筆記時，可下載範本並貼上 JSON，即可立刻加入左側選單並支援筆記與測驗。</p>
+          <div class="btn-row" style="margin-bottom: 10px;">
+            <button id="download-template-btn" class="btn btn-secondary">下載章節 JSON 範本</button>
+          </div>
+          <textarea id="custom-chapter-input" class="code-textarea" rows="7" placeholder='貼上章節 JSON，例如 {"id":"ch-11","num":"11","stageId":"stage-4","title":"決策樹與隨機森林", ...}'></textarea>
+          <div id="import-feedback" class="feedback-msg"></div>
+          <div class="btn-row" style="margin-top: 10px;">
+            <button id="import-chapter-btn" class="btn btn-primary">匯入並加入左側選單</button>
+            <button id="clear-custom-btn" class="btn btn-ghost">清除自訂章節</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Scripts (Offline & file:// friendly, no ES module CORS issues) -->
+  <script src="data/course-meta.js"></script>
+  <script src="data/chapters-01-05.js"></script>
+  <script src="data/chapters-06-10.js"></script>
+  <script src="js/mindmap.js"></script>
+  <script src="js/interactives-basic.js"></script>
+  <script src="js/interactives-stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
