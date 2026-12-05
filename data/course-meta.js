@@ -33,10 +33,10 @@ window.CM512 = {
     {
       id: "stage-4",
       title: "階段四｜監督式學習與預測決策",
-      chapters: ["ch-09", "ch-10"],
+      chapters: ["ch-09", "ch-10", "ch-11"],
       color: "#6D28D9",
       bg: "#F5F3FF",
-      goal: "從歷史資料訓練模型，預測「賣多少（數值）」與「會不會買（機率）」，制定最佳門檻。"
+      goal: "從歷史資料訓練模型，預測「賣多少（數值）」與「會不會發生（機率）」，再透過報償矩陣與策略模擬制定最佳商業決策。"
     }
   ],
   workflowSteps: [
@@ -68,7 +68,7 @@ window.CM512 = {
     {
       step: "Step 6",
       title: "市場模擬與決策",
-      desc: "設定臨界機率與成本效益，選出最賺錢的商業方案"
+      desc: "結合報償矩陣、最佳臨界機率與多方案模擬，選出最賺錢的商業策略（Ch 11）"
     }
   ],
   aiSpectrum: [
@@ -101,6 +101,12 @@ window.CM512 = {
       cm512: "Ch 10：邏輯式迴歸 glm()、Logistic 函數、ROC / AUC",
       ai: "Sigmoid 激活函數、二元分類器與通用評估標準",
       plain: "把線性分數塞進 S 型曲線 (Sigmoid) 變成 0~1 的機率，這正是所有 AI 分類模型（如流失預警、違約偵測）的最後一哩路；ROC 與 AUC 更是現代 AI 通用的評分尺。"
+    },
+    {
+      tier: "第 6 層｜從預測到決策：策略模擬與最佳化 (Prescriptive AI)",
+      cm512: "Ch 11：報償矩陣、期望報酬最佳化、多方案市場模擬",
+      ai: "Cost-Sensitive Decision Theory / Prescriptive Analytics",
+      plain: "AI 預測準確不代表公司就會賺錢！把模型預測機率乘上真實成本效益（報償矩陣），自動選出最佳行動門檻 s* 與最佳行銷／介入方案，才是企業 AI 真正落地變現的決策層。"
     }
   ],
   aiBridgeRows: [
@@ -113,7 +119,9 @@ window.CM512 = {
     { tool: "Train / Test 資料切分", plain: "留一部分考卷當期末考，防止死背", ai: "Train-Test Split & Generalization", biz: "確保模型上線面對新顧客一樣準", ch: "ch-09" },
     { tool: "線性迴歸 (lm + OLS)", plain: "畫一條離所有點誤差平方和最小的線", ai: "Linear Regression / MSE Loss", biz: "預估廣告預算帶來的營業額增量", ch: "ch-09" },
     { tool: "邏輯式迴歸 (glm + Sigmoid)", plain: "預測「會／不會」發生的機率 (0~1)", ai: "Binary Classification / Logistic Loss", biz: "預測顧客流失、糖尿病照護風險", ch: "ch-10" },
-    { tool: "混淆矩陣、Threshold、ROC/AUC", plain: "權衡誤抓成本與漏抓成本，挑最好門檻", ai: "Classifier Evaluation & Calibration", biz: "決定發折價券或醫療介入的門檻線", ch: "ch-10" }
+    { tool: "混淆矩陣、Threshold、ROC/AUC", plain: "權衡誤抓成本與漏抓成本，挑最好門檻", ai: "Classifier Evaluation & Calibration", biz: "決定發折價券或醫療介入的門檻線", ch: "ch-10" },
+    { tool: "報償矩陣與期望報酬 (Payoff Matrix)", plain: "把猜對猜錯四格都換成真實金錢，算總淨報酬", ai: "Cost-Sensitive Decision Theory", biz: "算出最省錢的預防性醫療介入臨界點 s*", ch: "ch-11" },
+    { tool: "多方案市場模擬與策略優化", plain: "同時比較多種成本與療效方案，找最強組合", ai: "Prescriptive Analytics / Policy Optimization", biz: "從五種醫療介入或多種行銷提案中選出最高 ROI 方案", ch: "ch-11" }
   ],
   glossary: [
     { term: "資料框 (Data Frame)", en: "data.frame", ch: "ch-01", plain: "就像一張乾淨的 Excel 工作表：直行是「欄位（屬性）」，橫列是「一筆筆觀察對象」。", example: "每一列是一位顧客，欄位有年齡、消費次數、累積金額。" },
@@ -142,7 +150,12 @@ window.CM512 = {
     { term: "明確性 (SPEC / TNR)", en: "Specificity", ch: "ch-10", plain: "「真正沒事的好人裡面，模型正確放行幾％？」（不誤抓好人的能力）。", example: "74 位正常病患中正確判正常 70 位，SPEC = 70/74 = 94.6%。" },
     { term: "臨界機率 (Threshold)", en: "Cutoff / Threshold", ch: "ch-10", plain: "模型算出機率後，超過多少才判定為 Y=1？調低＝寧可抓錯不要放過；調高＝寧可放過不要抓錯。", example: "高風險疾病篩檢常設 0.2；發高價 VIP 禮券怕浪費錢常設 0.7。" },
     { term: "CDPP 分類預測機率分佈", en: "Dist. of Predicted Prob.", ch: "ch-10", plain: "把實際 Y=0（綠）與 Y=1（紅）兩群人被模型打出的分數畫成重疊直方圖，一眼看出模型分不分得開。", example: "綠山峰與紅山峰離得越遠，模型辨識力越強。" },
-    { term: "ROC 曲線與 AUC 辨識率", en: "ROC Curve & AUC", ch: "ch-10", plain: "AUC 是「隨機抽一個 Y=1 與一個 Y=0，模型給 Y=1 分數較高的機率」。不受臨界機率影響，專看模型本質實力。", example: "AUC = 0.5 跟擲硬幣沒兩樣；AUC = 0.85 表示模型的整體排序辨識能力很優秀。" }
+    { term: "ROC 曲線與 AUC 辨識率", en: "ROC Curve & AUC", ch: "ch-10", plain: "AUC 是「隨機抽一個 Y=1 與一個 Y=0，模型給 Y=1 分數較高的機率」。不受臨界機率影響，專看模型本質實力。", example: "AUC = 0.5 跟擲硬幣沒兩樣；AUC = 0.85 表示模型的整體排序辨識能力很優秀。" },
+    { term: "報償矩陣 (Payoff Matrix)", en: "Payoff / Cost Matrix", ch: "ch-11", plain: "一張對應混淆矩陣的 2×2 價目表，寫明 TN、FN、FP、TP 這四種結果各自會讓公司「賺多少錢」或「賠多少錢」。", example: "預防醫療中 TN=$0、FN=-$100（漏抓賠大錢）、FP=-$10（白花行動費）、TP=-$50（行動費+較小風險）。" },
+    { term: "期望報酬 (Expected Payoff)", en: "sum(cm * payoff)", ch: "ch-11", plain: "把混淆矩陣四格的人數，分別乘上報償矩陣四格的金額再全部加總，就是這個門檻帶來的總預期金錢結果。", example: "在 Sim11B 10,000 位保戶中，cutoff=0.27 時總期望報酬為 -K$183.11，優於全不做的 -K$252.00。" },
+    { term: "最佳臨界機率 (s*)", en: "Optimal Cutoff / Threshold", ch: "ch-11", plain: "掃描 0.00 到 1.00 的所有門檻後，讓「總期望報酬最高（總成本最低）」的那一條黃金切割線。", example: "因為漏抓成本 ($100) 遠高於行動成本 ($10)，最佳臨界點 s* = 0.27，遠低於直覺的 0.50。", dontConfuseWith: "最佳臨界機率 s* 不等於 0.50，也不一定等於 Accuracy 最高的點，它完全取決於報償矩陣！" },
+    { term: "策略模擬與方案優化", en: "Strategy Simulation & Optimization", ch: "ch-11", plain: "把多種不同成本與效果的商業提案放進同一個預測模型模擬，找出「哪個方案搭配哪個門檻」能替企業創造最大價值。", example: "比較 5 種介入方案，結果由中上成本的 drug_4（@0.43，-K$207.10）擊敗最便宜的 drug_1 與降險最多的 drug_5。" },
+    { term: "多變量常態模擬 (mvrnorm)", en: "MASS::mvrnorm()", ch: "ch-11", plain: "當真實樣本太少導致決策曲線呈鋸齒狀時，依據原資料的平均值與共變異數放大生成大量模擬樣本（如 10,000 筆），讓模擬曲線平滑穩定。", example: "將 131 位保戶依 74.8% vs 25.2% 比例模擬擴大成 10,000 筆 Sim11B.Rdata 進行策略模擬。" }
   ],
   chapters: [],
   labs: {}

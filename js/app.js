@@ -17,7 +17,7 @@
       quizAnswers: {},
       customChapters: [],
       mapMode: "mindmap",
-      mapSelectedChapter: "ch-10"
+      mapSelectedChapter: "ch-11"
     };
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -146,27 +146,27 @@
       '<div class="page-header">' +
       '  <div class="eyebrow">跨界連結｜從商管統計到現代人工智慧</div>' +
       "  <h1>統計分析 × AI 人工智慧 / 機器學習 對照地圖</h1>" +
-      '  <p class="lead-text">企管同學常以為這門課只是傳統統計——其實 Ch 01 到 Ch 10 正是所有「分析型 AI (Analytics AI)」與機器學習工程的共通地基。</p>' +
+      '  <p class="lead-text">企管同學常以為這門課只是傳統統計——其實 Ch 01 到 Ch 11 正是所有「分析型 AI (Analytics AI)」與決策最佳化工程的共通地基。</p>' +
       "</div>" +
       '<div class="callout callout-violet">' +
       '  <div class="callout-title">🤖 卓老師第一單元關鍵觀念：Analytics AI vs. Generative AI</div>' +
       '  <div class="grid-2" style="margin-top:10px;">' +
       '    <div style="background:#fff;padding:12px 14px;border-radius:8px;border:1px solid #DDD6FE;">' +
-      '      <div style="font-weight:700;color:#1E3A5F;margin-bottom:4px;">📊 分析型 AI（本課程核心：Ch 07–10）</div>' +
-      '      <div style="font-size:14px;">吃進<strong>結構化表格資料</strong>（交易紀錄、醫療指標、會員資料），用集群分析、線性迴歸、邏輯式迴歸與樹狀模型，產出精確的<strong>量化預測與機率儀表板</strong>。</div>' +
+      '      <div style="font-weight:700;color:#1E3A5F;margin-bottom:4px;">📊 分析型 AI（本課程核心：Ch 07–11）</div>' +
+      '      <div style="font-size:14px;">吃進<strong>結構化表格資料</strong>（交易紀錄、醫療指標、會員資料），用集群分析、線性迴歸、邏輯式迴歸與報償策略模擬，產出精確的<strong>量化預測與最佳商業決策</strong>。</div>' +
       "    </div>" +
       '    <div style="background:#fff;padding:12px 14px;border-radius:8px;border:1px solid #DDD6FE;">' +
       '      <div style="font-weight:700;color:#6D28D9;margin-bottom:4px;">💬 生成式 AI（ChatGPT / Claude / Gemini）</div>' +
-      '      <div style="font-size:14px;">用海量文字預訓練出來，能幫你寫 R 程式碼、整理摘要。但若你自己不懂「分析單位、共線性、Threshold 門檻」，就沒辦法檢查 AI 寫出來的分析對不對！</div>' +
+      '      <div style="font-size:14px;">用海量文字預訓練出來，能幫你寫 R 程式碼、整理摘要。但若你自己不懂「分析單位、共線性、報償矩陣與 Threshold 門檻」，就沒辦法檢查 AI 寫出來的分析對不對！</div>' +
       "    </div>" +
       "  </div>" +
       "</div>" +
       '<div class="card">' +
-      "  <h2>5 層演進光譜：CM512 每一階段如何直接升級成 AI？</h2>" +
+      "  <h2>" + window.CM512.aiSpectrum.length + " 層演進光譜：CM512 每一階段如何直接升級成 AI？</h2>" +
       spectrumHtml +
       "</div>" +
       '<div class="card">' +
-      "  <h2>10 項核心工具白話對照表（點擊右側章節可直接學習）</h2>" +
+      "  <h2>" + window.CM512.aiBridgeRows.length + " 項核心工具白話對照表（點擊右側章節可直接學習）</h2>" +
       '  <div style="overflow-x:auto;">' +
       '    <table class="data-table">' +
       "      <thead><tr><th>CM512 統計與 R 工具</th><th>白話意思</th><th>對應 AI / ML 技術</th><th>企業實戰應用</th><th>章節</th></tr></thead>" +
@@ -194,7 +194,8 @@
       '    <button class="btn btn-sm btn-primary" data-ch="ALL">全部 (' + terms.length + ")</button>" +
       '    <button class="btn btn-sm btn-secondary" data-ch="ch-01..06">Ch 01–06 整理與探索</button>' +
       '    <button class="btn btn-sm btn-secondary" data-ch="ch-07..09">Ch 07–09 分群/機率/迴歸</button>' +
-      '    <button class="btn btn-sm btn-secondary" data-ch="ch-10">Ch 10 邏輯式迴歸專用</button>' +
+      '    <button class="btn btn-sm btn-secondary" data-ch="ch-10">Ch 10 邏輯式迴歸</button>' +
+      '    <button class="btn btn-sm btn-secondary" data-ch="ch-11">Ch 11 預測與決策</button>' +
       "  </div>" +
       '  <div id="glossary-list"></div>' +
       "</div>";
@@ -206,6 +207,7 @@
       var filtered = terms.filter(function (t) {
         var groupMatch =
           activeGroup === "ALL" ||
+          (activeGroup === "ch-11" && t.ch === "ch-11") ||
           (activeGroup === "ch-10" && t.ch === "ch-10") ||
           (activeGroup === "ch-07..09" && (t.ch === "ch-07" || t.ch === "ch-08" || t.ch === "ch-09")) ||
           (activeGroup === "ch-01..06" && parseInt(t.ch.replace("ch-", ""), 10) <= 6);
@@ -576,11 +578,11 @@
 
     document.getElementById("download-template-btn").addEventListener("click", function () {
       var tpl = {
-        id: "ch-11",
-        num: "11",
+        id: "ch-12",
+        num: "12",
         stageId: "stage-4",
         title: "決策樹與隨機森林：非線性分類進階",
-        subtitle: "UNIT 11｜從單一邏輯直線走向像流程圖一樣的決策規則",
+        subtitle: "UNIT 12｜從單一邏輯直線走向像流程圖一樣的決策規則",
         oneLiner: "決策樹就像玩「二十個問題」，透過層層切分條件找出高風險或高價值客群。",
         mbaAnalogy: {
           title: "銀行專員的審核流程圖",

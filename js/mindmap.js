@@ -12,7 +12,7 @@
     var chapters = helpers.getAllChapters();
     var workflowSteps = window.CM512.workflowSteps;
 
-    var selectedId = state.mapSelectedChapter || "ch-10";
+    var selectedId = state.mapSelectedChapter || "ch-11";
     var viewMode = state.mapMode || "mindmap"; // 'mindmap' | 'outline'
 
     var completedCount = chapters.filter(function (c) {
@@ -39,9 +39,10 @@
       "</div>" +
       '<div class="callout callout-teal">' +
       '  <div class="callout-title">👋 給統計底子比較弱的你：先別怕！</div>' +
-      '  <div style="font-size:14.5px;">本網站將每個互動圖表<strong>嚴格收進對應章節</strong>，不在首頁塞滿複雜圖表。你可以先用下方「5 分鐘商業決策主線」看懂全貌，點選心智圖任何一章預覽重點，再直接進入 <strong>Ch 10 邏輯式迴歸</strong> 或從 <strong>Ch 01</strong> 循序漸進。</div>' +
+      '  <div style="font-size:14.5px;">本網站將每個互動圖表<strong>嚴格收進對應章節</strong>，不在首頁塞滿複雜圖表。你可以先用下方「5 分鐘商業決策主線」看懂全貌，點選心智圖任何一章預覽重點，再直接進入最新的 <strong>Ch 11 從預測到決策</strong> 或從 <strong>Ch 01</strong> 循序漸進。</div>' +
       '  <div class="btn-row" style="margin-top:12px;">' +
-      '    <a href="#ch-10" class="btn btn-primary btn-sm">直接學習：第 10 章 邏輯式迴歸 →</a>' +
+      '    <a href="#ch-11" class="btn btn-primary btn-sm">直接學習：第 11 章 從預測到決策 →</a>' +
+      '    <a href="#ch-10" class="btn btn-secondary btn-sm">複習第 10 章 邏輯式迴歸</a>' +
       '    <a href="#ch-01" class="btn btn-secondary btn-sm">從第 01 章從頭開始</a>' +
       '    <a href="#ai-bridge" class="btn btn-ghost btn-sm">看統計與 AI / ML 的連結</a>' +
       "  </div>" +
@@ -98,7 +99,7 @@
         { id: "stage-1", x: 350, y: 78 },
         { id: "stage-2", x: 350, y: 205 },
         { id: "stage-3", x: 350, y: 332 },
-        { id: "stage-4", x: 350, y: 445 }
+        { id: "stage-4", x: 350, y: 455 }
       ];
 
       // Build chapter nodes layout dynamically per stage
@@ -129,7 +130,7 @@
         );
 
         var count = stChapters.length;
-        var spacing = count > 3 ? 38 : 42;
+        var spacing = count > 3 ? 38 : 40;
         var startY = sp.y - ((count - 1) * spacing) / 2;
 
         stChapters.forEach(function (ch, cIdx) {
@@ -162,7 +163,7 @@
         });
       });
 
-      var maxH = Math.max(520, 445 + 75);
+      var maxH = Math.max(540, 455 + 85);
       visualArea.innerHTML =
         '<div class="svg-wrap" style="background:#FCFBF9;">' +
         '<svg viewBox="0 0 800 ' + maxH + '" role="img" aria-label="CM512 課程心智圖">' +

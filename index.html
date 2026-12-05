@@ -17,7 +17,7 @@
       </svg>
     </button>
     <div class="mobile-title">CM512 商業分析學習手冊</div>
-    <span id="mobile-progress-pill" class="pill-badge">0/10</span>
+    <span id="mobile-progress-pill" class="pill-badge">0/11</span>
   </header>
 
   <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
@@ -37,7 +37,7 @@
         <div class="progress-card">
           <div class="progress-row">
             <span>學習進度</span>
-            <strong id="progress-text">0 / 10 章完成</strong>
+            <strong id="progress-text">0 / 11 章完成</strong>
           </div>
           <div class="progress-track">
             <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
@@ -97,11 +97,11 @@
 
         <div class="modal-section">
           <h3>2. 重複利用此架構：新增自訂章節（JSON）</h3>
-          <p class="muted-text">未來遇到第 11 章、其他商管統計單元或機器學習筆記時，可下載範本並貼上 JSON，即可立刻加入左側選單並支援筆記與測驗。</p>
+          <p class="muted-text">未來遇到第 12 章、其他商管統計單元或機器學習筆記時，可下載範本並貼上 JSON，即可立刻加入左側選單並支援筆記與測驗。</p>
           <div class="btn-row" style="margin-bottom: 10px;">
             <button id="download-template-btn" class="btn btn-secondary">下載章節 JSON 範本</button>
           </div>
-          <textarea id="custom-chapter-input" class="code-textarea" rows="7" placeholder='貼上章節 JSON，例如 {"id":"ch-11","num":"11","stageId":"stage-4","title":"決策樹與隨機森林", ...}'></textarea>
+          <textarea id="custom-chapter-input" class="code-textarea" rows="7" placeholder='貼上章節 JSON，例如 {"id":"ch-12","num":"12","stageId":"stage-4","title":"決策樹與隨機森林", ...}'></textarea>
           <div id="import-feedback" class="feedback-msg"></div>
           <div class="btn-row" style="margin-top: 10px;">
             <button id="import-chapter-btn" class="btn btn-primary">匯入並加入左側選單</button>
@@ -116,9 +116,11 @@
   <script src="data/course-meta.js"></script>
   <script src="data/chapters-01-05.js"></script>
   <script src="data/chapters-06-10.js"></script>
+  <script src="data/chapters-11.js"></script>
   <script src="js/mindmap.js"></script>
   <script src="js/interactives-basic.js"></script>
   <script src="js/interactives-stats.js"></script>
+  <script src="js/interactives-decision.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
